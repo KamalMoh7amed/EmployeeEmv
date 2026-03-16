@@ -1,0 +1,15 @@
+﻿@using MVC_Day2.ModelVm.EmployeeVm
+@model GetEmployeeVm
+
+<div class="card" style="width: 18rem;">
+    <div class="card-header">
+        Employee Detils
+    </div>
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item">FullName = @Model?.FirstName  @Model.LastName</li>
+        <li class="list-group-item">Title= @Model?.Title</li>
+        <li class="list-group-item">Address= @Model?.Address</li>
+        <li class="list-group-item">Title= @Model?.Title</li>
+    </ul>
+</div>
+

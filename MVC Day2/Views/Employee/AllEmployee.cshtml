@@ -1,0 +1,38 @@
+﻿@using MVC_Day2.ModelVm.EmployeeVm
+@model IEnumerable<AllEmployeeVm>
+@{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">FirstName</th>
+                <th scope="col">LastName</th>
+                <th scope="col">Title</th>
+                <th scope="col">Address</th>
+                <th scope="col">City</th>
+                <th scope="col">Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <th scope="row">@item.id</th>
+                    <td>@item.FirstName</td>
+                    <td>@item.LastName</td>
+                    <td>@item.Title</td>
+                    <td>@item.Address</td>
+                    <td>@item.City</td>
+                    <td>
+                        <a asp-action="GetEmployee" class="btn btn-primary" asp-asp-controller="Employee" asp-route-id="@item.id">View</a>
+                        <a asp-action="EditEmployee" class="btn btn-warning" asp-asp-controller="Employee" asp-route-id="@item.id">Edit</a>
+                        <a asp-action="deleteEmployee" class="btn btn-secondary" asp-asp-controller="Employee" asp-route-id="@item.id">Delete</a>
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+}

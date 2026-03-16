@@ -1,0 +1,36 @@
+﻿@model Employee
+
+
+<div class="card text-center">
+    <div class="card-header">
+        Featured of System
+    </div>
+    <div class="card-body">
+        <h5 class="card-title">Employee Management</h5>
+        @* <p class="card-text">With supporting text below as a natural lead-in to additional content.</p> *@
+        <nav class="navbar navbar-light bg-light">
+            <form class="form-inline" asp-action="GetEmployee" asp-controller="Employee">
+                <input asp-for="id" class="form-control mr-sm-1" type="search" placeholder="SearchEmployee for Id" aria-label="Search">
+                <button class="btn btn-outline-success my-1 my-sm-0" type="submit">Search</button>
+            </form>
+            <form class="form-inline" asp-action="AllEmployee" asp-controller="Employee">
+                <button class="btn btn-outline-success my-1 my-sm-0" type="submit">Show All Employee</button>
+            </form>
+            <form class="form-inline" asp-action="AddEmployee" asp-controller="Employee">
+
+                <button class="btn btn-outline-success my-1 my-sm-0 " type="submit">Add New Employee</button>
+            </form>
+            <form class="form-inline" asp-action="EditEmployee" asp-controller="Employee">
+            <input asp-for="id" class="form-control mr-sm-1" type="search" placeholder="SearchEmployee for Id" aria-label="Search">
+                <button class="btn btn-outline-success my-1 my-sm-0 " type="submit">Update Employee</button>
+            </form>
+            <form class="form-inline" asp-action="DeleteEmployee" asp-controller="Employee">
+                <input asp-for="id" class="form-control mr-sm-1" type="search" placeholder="SearchEmployee for Id" aria-label="Search">
+                <button class="btn btn-outline-success my-1 my-sm-0 " type="submit">Delete Employee</button>
+            </form>
+        </nav>
+    </div>
+    <div class="card-footer text-muted">
+       Employee System
+    </div>
+</div>

@@ -1,0 +1,24 @@
+﻿@model Employee
+
+
+<div class="card">
+    <div class="card" style="width: 18rem;">
+        <div class="card-header">
+            Employee Detils
+        </div>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">FullName = @Model?.FirstName  @Model.LastName</li>
+            <li class="list-group-item">Title= @Model?.Title</li>
+            <li class="list-group-item">Address= @Model?.Address</li>
+            <li class="list-group-item">Title= @Model?.Title</li>
+        </ul>
+    </div>
+    <div class="card-body">
+        <form asp-action="SaveDelete" asp-controller="Employee">
+        <input asp-for="id" type="hidden" />
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">DeleteEmployee</button>
+            </div>
+            </form>
+    </div>
+</div>
