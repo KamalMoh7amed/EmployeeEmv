@@ -1,7 +1,4 @@
-﻿@{
-    ViewData["Title"] = "AddEmployee";
-}
-@using MVC_Day2.ModelVm.EmployeeVm
+﻿@using MVC_Day2.ModelVm.EmployeeVm
 @model AddEmployeeVm
 <div class="card">
     <div class="card-body">
@@ -28,15 +25,6 @@
             <div class="form-group">
                 <label for="inputsalary">salary</label>
                 <input asp-for="salary" type="number" class="form-control" id="inputsalary" placeholder="50000">
-            </div>
-            <div class="col-auto my-1">
-                <label class="mr-sm-2" for="inlineFormCustomSelect">Department</label>
-                <select asp-for="DepartmentId" class="custom-select mr-sm-2" id="inlineFormCustomSelect">
-                    <option  selected>Choose...</option>
-                    <option value="1">Software</option>
-                    <option value="2">Business</option>
-                    <option value="3">Seals</option>
-                </select>
             </div>
             <div class="form-row">
                 <div class="form-group col-md-6">

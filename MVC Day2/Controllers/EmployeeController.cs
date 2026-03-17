@@ -25,36 +25,19 @@ public class EmployeeController : Controller
     
     public IActionResult AllEmployee()
     {
-        var Employee = _DBcontext.Employees;
-        var Department = _DBcontext.Departments;
-        var AllDetils = Employee.LeftJoin(
-            Department,
-            Emp => Emp.DepartmentId,
-            Dep => Dep.Id,
-            (Emp, Dep) => new
-            {
-                Id=Emp.id,
-                FristName=Emp.FirstName,
-                LastName=Emp.LastName,
-                Department_Name=Dep.Department_Name,
-                Title=Emp.Title,
-                Address =Emp.Address,
-                City=Emp.City,
-            }).ToList();
-
+        var AllEmployee = _DBcontext.Employees.ToList();
         var AllEmployeeVm =new List<AllEmployeeVm>();
-        foreach (var item in AllDetils)
+        foreach (var item in AllEmployee)
         {
             AllEmployeeVm.Add(
                 new AllEmployeeVm
                 {
-                    id = item.Id,
-                    FirstName = item.FristName,
+                    id = item.id,
+                    FirstName = item.FirstName,
                     LastName = item.LastName,
-                    DepartmentName = item.Department_Name,
                     Title = item.Title,
-                    Address = item.Address,
-                    City = item.City
+                    Address=item.Address,
+                    City=item.City
                 });
         }
         return View("AllEmployee", AllEmployeeVm);
@@ -84,7 +67,6 @@ public class EmployeeController : Controller
         var New_employee = new Employee()
         {
             id = employee.id,
-            DepartmentId=employee.DepartmentId,
             FirstName = employee.FirstName,
             LastName = employee.LastName,
             Title = employee.Title,
@@ -106,7 +88,6 @@ public class EmployeeController : Controller
             id=found.id,
             FirstName = found.FirstName,
             LastName = found.LastName,
-            DepartmentId=found.DepartmentId,
             Title = found.Title,
             Address = found.Address,
             City = found.City,
@@ -120,7 +101,6 @@ public class EmployeeController : Controller
         var Emp = _DBcontext.Employees.Where(c => c.id == EditEmployeeVm.id).FirstOrDefault();
         Emp.FirstName = EditEmployeeVm. FirstName;
         Emp.LastName = EditEmployeeVm.LastName;
-        Emp.DepartmentId = EditEmployeeVm.DepartmentId;
         Emp.Title = EditEmployeeVm.Title; 
         Emp.Address = EditEmployeeVm.Address;
         Emp.City = EditEmployeeVm.City;
@@ -137,8 +117,7 @@ public class EmployeeController : Controller
     public IActionResult SaveDelete(int id)
     {
         var Emp = _DBcontext.Employees.Where(c => c.id == id).FirstOrDefault();
-        Emp.IsDeleted = true ;
-        Emp.DeleteOn = DateTime.UtcNow;
+        _DBcontext.Employees.Remove(Emp);
         _DBcontext.SaveChanges();
         return RedirectToAction("AllEmployee");
     }

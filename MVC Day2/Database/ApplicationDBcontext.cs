@@ -12,12 +12,7 @@ public class ApplicationDBcontext:DbContext
     }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<Department>().HasData(new Department { Id = 1, Department_Name = "Software" ,CreateOn=new DateTime(2026,1,1)});
-        modelBuilder.Entity<Department>().HasData(new Department { Id = 2, Department_Name = "Business",CreateOn = new DateTime(2026, 1, 1) });
-        modelBuilder.Entity<Department>().HasData(new Department { Id = 3, Department_Name = "Seals", CreateOn = new DateTime(2026, 1, 1) });
         new EmployeeConfigration().Configure(modelBuilder.Entity<Employee>());
-        new DepartmentConfigration().Configure(modelBuilder.Entity<Department>());
     }
     public DbSet<Employee> Employees { get; set; }
-    public DbSet<Department> Departments { get; set; }
 }
